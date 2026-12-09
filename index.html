@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Семейное древо</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Семейное древо</h1>
+    <div class="search">
+      <label class="sr-only" for="search">Найти человека</label>
+      <input id="search" type="search" role="combobox" autocomplete="off" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" placeholder="Найти человека" disabled>
+      <ul id="searchResults" role="listbox" aria-label="Результаты поиска" hidden></ul>
+      <p id="searchStatus" class="sr-only" role="status"></p>
+    </div>
+    <button id="theme" class="icon-button" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему">
+      <span class="theme-symbol" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main class="atlas">
+    <p id="loading" role="status">Загружаем древо…</p>
+    <div id="tree" class="tree" hidden>
+      <div class="map-controls" role="group" aria-label="Навигация по древу">
+        <button type="button" id="minus" aria-label="Уменьшить масштаб" title="Уменьшить масштаб">−</button>
+        <button type="button" id="plus" aria-label="Увеличить масштаб" title="Увеличить масштаб">+</button>
+        <button type="button" id="fit">Всё древо</button>
+      </div>
+      <svg id="graph" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="group" aria-label="Древо по поколениям. Стрелки перемещают полотно, плюс и минус меняют масштаб.">
+        <g id="world"></g>
+      </svg>
+      <p class="legend" aria-label="Обозначения линий">
+        <span>Родители и дети</span><span>Брак или союз</span><span>Гипотеза</span>
+      </p>
+      <aside id="profile" aria-labelledby="profileTitle" hidden>
+        <header class="profile-heading">
+          <div>
+            <p id="profileBranch"></p>
+            <h2 id="profileTitle"></h2>
+            <p id="profileDates"></p>
+          </div>
+          <button type="button" class="icon-button" id="closeProfile" aria-label="Закрыть карточку" title="Закрыть">×</button>
+        </header>
+        <div id="profileContent" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+  <noscript>Чтобы открыть древо, включите JavaScript.</noscript>
+</body>
+</html>
