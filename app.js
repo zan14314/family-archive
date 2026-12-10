@@ -1,5 +1,5 @@
 import {$, element, uncertain} from './ui.js';
-import {FamilyGraph} from './graph.js';
+import {FamilyGraph} from './graph.js?v=3';
 
 const themeKey = 'family-archive-theme';
 const themeButton = $('theme');

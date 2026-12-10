@@ -1,7 +1,7 @@
 import {$, uncertain} from './ui.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const W = 180, H = 68, X_STEP = 112, Y_STEP = 142;
+const W = 180, H = 68, X_STEP = 180, Y_STEP = 220;
 const ZOOM_STEP = 1.085;
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
@@ -74,8 +74,8 @@ function generationsOf(people, relationships, unions) {
 
 const branchLabels = [
   ['ino', 1.9, 4.03], ['kon', 4.35, 3.44],
-  ['shi', 6, 4.45], ['orl', 10, 4.45],
-  ['suh', 13, 4.45], ['kar', 16.1, 4.45],
+  ['shi', 11, 4.45], ['orl', 15, 4.45],
+  ['suh', 18, 4.45], ['kar', 21.1, 4.45],
 ];
 
 function arrangeTree(archive) {
@@ -88,7 +88,8 @@ function arrangeTree(archive) {
     const level = generation.get(person.id);
     if (!rows.has(level)) rows.set(level, []);
     const row = rows.get(level);
-    const x = (person.x ?? (row.at(-1) || 0) / X_STEP + 2) * X_STEP;
+    const branchOffset = ['shi', 'orl', 'suh', 'kar'].includes(person.branch) ? 5 : 0;
+    const x = ((person.x ?? (row.at(-1) || 0) / X_STEP + 2) + branchOffset) * X_STEP;
     let chosen = x;
     while (row.some(occupied => Math.abs(occupied - chosen) < W + 36)) chosen += W + 44;
     row.push(chosen);
