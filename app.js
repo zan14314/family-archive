@@ -185,7 +185,7 @@ async function choose(id, {reveal = false, focus = false} = {}) {
   if (focus) $('closeProfile').focus({preventScroll: true});
 
   try {
-    const response = await fetch('./api/people/' + encodeURIComponent(id) + '.json', {signal: controller.signal});
+    const response = await fetch('./api/people/' + encodeURIComponent(id) + '.json', {signal: controller.signal, cache: 'no-store'});
     if (!response.ok) throw new Error('Карточка недоступна.');
     const data = await response.json();
     if (pending === controller && !controller.signal.aborted) renderProfile(data);
@@ -273,7 +273,7 @@ panel.addEventListener('keydown', event => {
 
 async function start() {
   try {
-    const response = await fetch('./api/tree.json');
+    const response = await fetch('./api/tree.json', {cache: 'no-store'});
     if (!response.ok) throw new Error('Сервер вернул ошибку.');
     archive = await response.json();
     people = new Map(archive.people.map(person => [person.id, person]));
